@@ -462,7 +462,6 @@ router.post(
                contextDocuments:
                   aiResult.contextDocuments !== undefined ? aiResult.contextDocuments : aiResult.context_documents,
                implementation: aiResult.implementation,
-               relatedQuestions: aiResult.relatedQuestions || [],
             },
             timestamp: new Date(),
          });
@@ -516,6 +515,8 @@ router.post(
                metadata: aiMessage.metadata,
             },
             usage: aiResult.usage,
+            check: "testing",
+            relatedQuestions: aiResult.relatedQuestions || [],
          });
       } catch (error) {
          logger.error("Error processing chat message", {

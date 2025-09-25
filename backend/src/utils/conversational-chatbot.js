@@ -1,5 +1,6 @@
 const JSLLMFactory = require("./js-llm-factory");
 const JSRAG = require("./js-rag");
+const RelatedQuestions = require("./related-questions");
 
 class ConversationalChatbot {
    constructor() {
@@ -335,7 +336,9 @@ Response:`;
       if (!this.initialized) await this.initialize();
 
       try {
-         return await this.ragPipeline.getRelatedQuestions(query, topK);
+         const relatedQuestionsService = new RelatedQuestions();
+         await relatedQuestionsService.initialize();
+         return await relatedQuestionsService.getRelatedQuestions(query, topK);
       } catch (error) {
          console.error("Error getting related questions:", error);
          return { success: false, error: error.message, relatedQuestions: [] };

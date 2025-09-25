@@ -190,62 +190,63 @@ class JSRAG {
    /**
     * Search for related questions without the main query match
     */
-   async getRelatedQuestions(query, topK = 10) {
-      if (!this.initialized) await this.initialize();
+   // async getRelatedQuestions(query, topK = 10) {
+   //    if (!this.initialized) await this.initialize();
 
-      try {
-         const queryEmbedding = await this.generateEmbedding(query);
+   //    try {
+   //       const queryEmbedding = await this.generateEmbedding(query);
 
-         console.log("🔍 Searching for related questions...", {
-            query: query,
-            topK: topK,
-            embeddingLength: queryEmbedding.length,
-         });
+   //       console.log("🔍 Searching for related questions...", {
+   //          query: query,
+   //          topK: "manyy",
+   //          embeddingLength: queryEmbedding.length,
+   //       });
 
-         const searchResult = await this.client.search(this.collectionName, {
-            vector: queryEmbedding,
-            limit: topK,
-            with_payload: true,
-            with_vector: false,
-         });
+   //       const searchResult = await this.client.search(this.collectionName, {
+   //          vector: queryEmbedding,
+   //          limit: 30,
+   //          with_payload: true,
+   //          with_vector: false,
+   //       });
 
-         // Filter results to exclude very similar matches (high scores)
-         const SCORE_THRESHOLD = 0.9; // Adjust this threshold as needed
+   //       console.log("\n\n\n\n📊 Raw Qdrant Search Results for Related Questions:\n\n", searchResult);
+   //       // Filter results to exclude very similar matches (high scores)
+   //       const SCORE_THRESHOLD = 0.8; // Adjust this threshold as needed
 
-         const relatedResults = searchResult
-            .filter((hit) => hit.score < SCORE_THRESHOLD) // Filter out very similar results
-            .slice(0, 6) // Take up to 6 most relevant (but not exact matches)
-            .map((hit) => ({
-               question: hit.payload.content || hit.payload.question || "",
-               score: hit.score,
-               answer: hit.payload.answer || hit.payload.content || "",
-               metadata: hit.payload.meta || {},
-            }));
+   //       const relatedResults = searchResult
+   //          .filter((hit) => hit.score > SCORE_THRESHOLD) // Filter out very similar results
+   //          .slice(0, 6) // Take up to 6 most relevant (but not exact matches)
+   //          .map((hit) => ({
+   //             question: hit.payload.content || hit.payload.question || "",
+   //             score: hit.score,
+   //             answer: hit.payload.answer || hit.payload.content || "",
+   //             metadata: hit.payload.meta || {},
+   //          }));
 
-         console.log("✅ Related Questions Found:", {
-            originalQuery: query,
-            threshold: SCORE_THRESHOLD,
-            filteredCount: relatedResults.length,
-            relatedQuestions: relatedResults.map((r) => ({
-               question: r.question.substring(0, 80) + "...",
-               score: r.score,
-            })),
-         });
+   //       console.log("✅ Related Questions Found:", {
+   //          originalQuery: query,
+   //          threshold: SCORE_THRESHOLD,
+   //          filteredCount: relatedResults.length,
+   //          relatedQuestions: relatedResults.map((r) => ({
+   //             question: r.question.substring(0, 80) + "...",
+   //             score: r.score,
+   //          })),
+   //       });
 
-         return {
-            success: true,
-            query: query,
-            relatedQuestions: relatedResults,
-            allResults: searchResult,
-         };
-      } catch (error) {
-         console.error("Error searching for related questions:", error);
-         return {
-            success: false,
-            error: error.message,
-         };
-      }
-   }
+   //       return {
+   //          success: true,
+   //          query: query,
+   //          relatedQuestions: relatedResults,
+   //          allResults: searchResult,
+   //       };
+   //    } catch (error) {
+   //       console.error("Error searching for related questions:", error);
+   //       return {
+   //          success: false,
+   //          error: error.message,
+   //       };
+   //    }
+   // }
 
    async getDocumentCount() {
       if (!this.initialized) await this.initialize();
